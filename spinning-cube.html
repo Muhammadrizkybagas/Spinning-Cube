@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Spinning Cube Forsma</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Responsive Spinning Cube Forsma</title>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <img src="logo.png" alt="Mathnology Logo" class="logo">
+        </div>
+        <h1 class="title">SPINNING CUBE</h1>
+        
+        <div class="cube-container" id="cube">
+            <div class="face front" id="front">
+                <div class="face-label">A</div>
+            </div>
+            <div class="face back" id="back">
+                <div class="face-label">B</div>
+            </div>
+            <div class="face right" id="right">
+                <div class="face-label">C</div>
+            </div>
+            <div class="face left" id="left">
+                <div class="face-label">D</div>
+            </div>
+            <div class="face top" id="top">
+                <div class="face-label">E</div>
+            </div>
+            <div class="face bottom" id="bottom">
+                <div class="face-label">F</div>
+            </div>
+        </div>
+
+        <!-- <div class="quiz-section">
+            <h2 class="quiz-title">🧮 Tebak Sisi dengan Jumlah Terbesar!</h2>
+            <div class="quiz-inputs">
+                <div class="input-group">
+                    <label for="sideGuess">Sisi (A-F):</label>
+                    <select id="sideGuess" class="quiz-input">
+                        <option value="">Pilih Sisi</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                        <option value="F">F</option>
+                    </select>
+                </div>  
+                <div class="input-group">
+                    <label for="sumGuess">Jumlah Angka:</label>
+                    <input type="number" id="sumGuess" class="quiz-input" placeholder="Masukkan jumlah" min="160" max="1584">
+                </div>
+                <button class="quiz-btn" onclick="checkAnswer()">✅ Cek Jawaban</button>
+            </div>
+            <div id="quizResult" class="quiz-result"></div>
+        </div> -->
+
+        <div class="controls">
+            <button class="control-btn" onclick="pauseRotation()">⏸️ Pause</button>
+            <button class="control-btn" onclick="resumeRotation()">▶️ Play</button>
+            <div class="speed-control">
+                <label for="speedSlider" class="speed-label">⚡ Kecepatan:</label>
+                <input type="range" id="speedSlider" class="speed-slider" min="1" max="10" value="5" oninput="adjustSpeed(this.value)">
+                <span id="speedValue" class="speed-value">5x</span>
+            </div>
+        </div>
+        <div class="footer">
+            <p>@2025 Forsma ITSB</p>
+        </div>
+    </div>
+</body>
+
+<script src="script.js"></script>
+</html>
+<!-- partial -->
+  
+</body>
+</html>

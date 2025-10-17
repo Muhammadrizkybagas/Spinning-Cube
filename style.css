@@ -1,0 +1,478 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(#0059ff 0%, #b1ccff 100%);
+    display: flex;
+    justify-content: center;
+    align-items: start; /* ubah dari center */
+    padding: 2rem 1rem;  /* tambahkan padding */
+    perspective: 1000px;
+    flex-direction: column; /* agar scroll bisa jalan */
+    min-height: unset;       /* hilangkan height fix */
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    color: white;
+    width: 100%;
+    max-width: 1024px;
+    margin: 0 auto;
+}
+        .logo-container {
+            margin: 2rem auto 1rem;
+            padding: 1rem;
+        }
+
+        .logo {
+            width: 250px;
+            height: auto;
+            padding: 10px 30px 10px 30px;
+            border-radius: 100px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .title {
+            font-size: 2.5rem;
+            margin: 2rem 0 8rem 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 800;
+        }
+
+        .cube-container {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            margin: 8rem auto 8rem;
+            padding: 4rem;
+            transform-style: preserve-3d;
+            animation: rotate 20s infinite linear;
+        }
+
+        .cube-container:hover {
+            animation-play-state: paused;
+        }
+
+        .face {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 4px;
+            padding: 10px;
+            border: 3px solid #fff;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .face-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #333;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            z-index: 10;
+        }
+
+        .front {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            transform: rotateY(0deg) translateZ(150px);
+        }
+
+        .back {
+            background: linear-gradient(45deg, #4834d4, #686de0);
+            transform: rotateY(180deg) translateZ(150px);
+        }
+
+        .right {
+            background: linear-gradient(45deg, #00d2d3, #01a3a4);
+            transform: rotateY(90deg) translateZ(150px);
+        }
+
+        .left {
+            background: linear-gradient(45deg, #ff9ff3, #f368e0);
+            transform: rotateY(-90deg) translateZ(150px);
+        }
+
+        .top {
+            background: linear-gradient(45deg, #feca57, #ff9f43);
+            transform: rotateX(90deg) translateZ(150px);
+        }
+
+        .bottom {
+            background: linear-gradient(45deg, #48dbfb, #0abde3);
+            transform: rotateX(-90deg) translateZ(150px);
+        }
+
+        .number-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #333;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .number-box:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .controls {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 1rem auto 0 auto;
+            padding: 3rem;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .speed-label {
+            color: #353535;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .speed-slider {
+            width: 120px;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .speed-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .speed-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .speed-value {
+            color: #353535;
+            font-weight: bold;
+            font-size: 1rem;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: #353535;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        @keyframes rotate {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            25% { transform: rotateX(90deg) rotateY(90deg); }
+            50% { transform: rotateX(180deg) rotateY(180deg); }
+            75% { transform: rotateX(270deg) rotateY(270deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .quiz-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem 2rem 1rem 2rem;
+            margin: 0 auto 1rem auto;
+            max-width: 800px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .quiz-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .quiz-inputs {
+            display: flex;
+            gap: 1rem;
+            align-items: end;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .quiz-input {
+            padding: 12px 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            font-weight: bold;
+            color: #333;
+            min-width: 150px;
+        }
+
+        .quiz-input:focus {
+            outline: none;
+            border-color: #4834d4;
+            box-shadow: 0 0 10px rgba(72, 52, 212, 0.3);
+        }
+
+        .quiz-btn {
+            background: linear-gradient(45deg, #4834d4, #686de0);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .quiz-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .quiz-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-result.correct {
+            background: rgba(46, 204, 113, 0.2);
+            border: 2px solid #2ecc71;
+            color: #27ae60;
+        }
+
+        .quiz-result.incorrect {
+            background: rgba(231, 76, 60, 0.2);
+            border: 2px solid #e74c3c;
+            color: #c0392b;
+        }
+
+        .quiz-result.info {
+            background: rgba(52, 152, 219, 0.2);
+            border: 2px solid #3498db;
+            color: #2980b9;
+        }
+
+        .info {
+            margin: 8rem auto;
+            padding: 3rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+.footer {
+    margin: 1rem auto 0 auto;  
+    padding: 1rem 0;    
+    font-size: 1rem;
+    opacity: 0.8;
+    color: #0026ff;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 500;
+}
+.quiz-section,
+.controls,
+.footer {
+    position: relative;
+    z-index: 1;
+}
+        @media (max-width: 768px) {
+.cube-container {
+    width: 300px;
+    height: 300px;
+    position: relative;
+    margin: 8rem auto 8rem;
+    padding: 4rem;
+    transform-style: preserve-3d;
+    animation: rotate 20s infinite linear;
+    z-index: 999; /* Pastikan ini lebih tinggi dari elemen lain */
+}          
+@media (max-width: 480px) {
+    .cube-container {
+        width: 260px;
+        height: 260px;
+        padding: 2rem;
+    }
+
+    .face {
+        width: 260px;
+        height: 260px;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 3px;
+    }
+
+    .quiz-section {
+        padding: 1rem;
+    }
+
+    .quiz-inputs {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .quiz-input {
+        width: 100%;
+    }
+
+    .speed-slider {
+        width: 100%;
+    }
+
+    .controls {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 2rem 1rem;
+    }
+
+    .title {
+        font-size: 1.8rem;
+        margin-top: 1rem;
+    }
+
+    .face-label {
+        font-size: 1rem;
+        width: 30px;
+        height: 30px;
+    }
+
+    .number-box {
+        font-size: 0.8rem;
+    }
+}  
+            .front { transform: rotateY(0deg) translateZ(125px); }
+            .back { transform: rotateY(180deg) translateZ(125px); }
+            .right { transform: rotateY(90deg) translateZ(125px); }
+            .left { transform: rotateY(-90deg) translateZ(125px); }
+            .top { transform: rotateX(90deg) translateZ(125px); }
+            .bottom { transform: rotateX(-90deg) translateZ(125px); }
+            
+            .title { font-size: 2rem; }
+            .number-box { font-size: 0.9rem; }
+            .face-label { 
+                width: 35px; 
+                height: 35px; 
+                font-size: 1.2rem; 
+            }
+            
+            .logo {
+                width: 100px;
+            }
+            
+            .quiz-section {
+                padding: 1.5rem;
+                margin: 6rem 0;
+            }
+            
+            .quiz-title {
+                font-size: 1.5rem;
+            }
+            
+            .quiz-inputs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .quiz-input {
+                min-width: 200px;
+            }
+            
+            .speed-control {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 15px;
+            }
+            
+            .speed-slider {
+                width: 150px;
+            }
+        }
